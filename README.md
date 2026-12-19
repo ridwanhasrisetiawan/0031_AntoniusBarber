@@ -103,7 +103,7 @@ Project Akhir mata kuliah Pengembangan Aplikasi Mobile 2026.
 | `feat: repository autentikasi, layanan, dan booking` | `AuthRepository`, `ServiceRepository`, `BookingRepository` |
 | `chore: lengkapi ikon launcher dan test bawaan` | Resource ikon dan test |
 
-**Total commit sampai 19 Desember 2026: 36 commit.**
+**Total commit sampai 19 Desember 2026: 36 commit** (commit pembaruan README ini tidak dihitung).
 
 ---
 
