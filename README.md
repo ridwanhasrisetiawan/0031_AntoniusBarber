@@ -26,24 +26,17 @@ Project Akhir mata kuliah Pengembangan Aplikasi Mobile 2026.
 
 ## Status Fitur
 
-Keterangan: **Selesai** = sudah ada di repository, **Sebagian** = sebagian file
-sudah di-commit, **Belum** = belum masuk repository.
-
 | No | Fitur | Status | Keterangan |
 | --- | --- | --- | --- |
-| 1 | Authentication | Sebagian | Layar login dan register, ViewModel, repository autentikasi |
-| 2 | Authorization | Sebagian | Dua role (Admin dan Customer), route dan scaffold terpisah |
-| 3 | Kelola Layanan | Sebagian | Repository, ViewModel, layar daftar dan kelola layanan |
-| 4 | Kelola Barber | Sebagian | Repository, ViewModel, layar daftar, detail, dan kelola barber |
-| 5 | Booking | Sebagian | ViewModel, form booking dengan pemilih tanggal dan jam, riwayat booking |
-| 6 | Ulasan | Sebagian | Repository, ViewModel, form ulasan, kelola ulasan oleh Admin |
-| 7 | Kelola Pelanggan | Sebagian | Repository, ViewModel, layar kelola pelanggan oleh Admin |
+| 1 | Authentication | Selesai | Register, login, access token JWT, refresh token otomatis, logout |
+| 2 | Authorization | Selesai | Role Admin dan Customer, tampilan dan hak akses terpisah |
+| 3 | Kelola Layanan | Selesai | CRUDS layanan oleh Admin, pencarian, daftar untuk Customer |
+| 4 | Kelola Barber | Selesai | CRUDS barber, detail barber dengan ulasan dan rata-rata rating |
+| 5 | Booking | Sebagian | Buat booking, riwayat, batalkan, ubah status oleh Admin. Ubah jadwal oleh Customer belum tersedia |
+| 6 | Ulasan | Sebagian | Buat ulasan untuk booking selesai, hapus. Ubah ulasan belum tersedia |
+| 7 | Kelola Pelanggan | Selesai | CRUDS akun pelanggan oleh Admin, pencarian |
 | 8 | Penyimpanan File Lokal | Selesai | `PhotoStorage` menyimpan, membaca, dan menghapus foto di penyimpanan internal |
-| 9 | Navigasi dan Validasi | Sebagian | Routes, NavHost, komponen input, validasi form |
-
-> Catatan: lapisan data (model, `ApiService`, `ApiClient`, `SessionManager`,
-> `ApiResult`) belum masuk repository, sehingga aplikasi belum dapat dijalankan
-> penuh dari commit terakhir. Bagian tersebut sedang dikerjakan.
+| 9 | Navigasi dan Validasi | Selesai | Satu NavHost, route terdefinisi, validasi form, indikator loading dan pesan kesalahan |
 
 ---
 
@@ -99,8 +92,18 @@ sudah di-commit, **Belum** = belum masuk repository.
 | `Add ManageBarberScreen and ManageServiceScreen UI for admin management` | Kelola barber dan layanan |
 | `Add ManageBookingScreen, ManageCustomerScreen, and ManageReviewScreen UI for admin management` | Kelola booking, pelanggan, ulasan |
 | `Add MainActivity, ServiceLocator, and AppNavHost navigation` | Entry point dan perakitan navigasi |
+| `docs: README progress project` | Dokumentasi README |
+| `chore: abaikan folder konfigurasi IDE` | `.idea/` masuk `.gitignore` |
+| `chore: tambahkan version catalog Gradle` | `gradle/libs.versions.toml` |
+| `feat: model data user, layanan, barber, booking, ulasan` | Model data seluruh entitas |
+| `feat: kontrak endpoint REST API dengan Retrofit` | `ApiService` |
+| `feat: klien HTTP dengan token dan refresh otomatis` | `ApiClient`, `TokenHolder`, `TokenAuthenticator` |
+| `feat: penanganan error jaringan dan hasil API` | `ApiResult`, `ApiCall`, `ErrorMapper` |
+| `feat: penyimpanan sesi dengan DataStore` | `SessionManager` |
+| `feat: repository autentikasi, layanan, dan booking` | `AuthRepository`, `ServiceRepository`, `BookingRepository` |
+| `chore: lengkapi ikon launcher dan test bawaan` | Resource ikon dan test |
 
-**Total commit sampai 19 Desember 2026: 26 commit.**
+**Total commit sampai 19 Desember 2026: 36 commit.**
 
 ---
 
@@ -111,8 +114,13 @@ app/src/main/java/com/example/antoniusbarber/
 ├── AntoniusBarberApp.kt          # Application + ServiceLocator
 ├── MainActivity.kt               # Entry point
 ├── data/
-│   ├── local/PhotoStorage.kt     # Simpan & baca foto lokal
-│   └── repository/               # Barber, Account, Review
+│   ├── ApiResult.kt              # Pembungkus hasil API
+│   ├── local/
+│   │   ├── PhotoStorage.kt       # Simpan & baca foto lokal
+│   │   └── SessionManager.kt     # Token & data pengguna (DataStore)
+│   ├── model/                    # User, Service, Barber, Booking, Review, Requests, Responses
+│   ├── remote/                   # ApiService, ApiClient, TokenHolder, TokenAuthenticator
+│   └── repository/               # Auth, Service, Barber, Booking, Review, Account
 ├── ui/
 │   ├── components/               # AppComponents, DropdownPicker, Scaffolds, DateTimeFields
 │   ├── navigation/               # Routes, AppNavHost
@@ -132,14 +140,14 @@ app/src/main/java/com/example/antoniusbarber/
 
 1. Buka folder project di Android Studio.
 2. Tunggu Gradle sync selesai.
-3. Jalankan pada emulator atau perangkat Android 7.0 (API 24) ke atas.
-
-Backend REST API berada pada repository terpisah: `0031_API_AntoniusBarber`.
+3. Jalankan backend REST API pada repository `0031_API_AntoniusBarber`.
+4. Jalankan aplikasi pada emulator atau perangkat Android 7.0 (API 24) ke atas.
 
 ---
 
 ## Rencana Berikutnya
 
-- Menyelesaikan dan meng-commit lapisan data (model, Retrofit, DataStore, ApiResult).
-- Menghubungkan seluruh layar dengan REST API.
+- Menambahkan fitur ubah jadwal booking oleh Customer.
+- Menambahkan fitur ubah ulasan oleh Customer.
+- Pemilihan foto barber dari galeri pada halaman Admin.
 - Pengujian alur lengkap dan persiapan presentasi.
