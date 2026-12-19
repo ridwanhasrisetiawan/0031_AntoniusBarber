@@ -1,7 +1,7 @@
 # 0031_AntoniusBarber
 
-Aplikasi mobile Android untuk reservasi dan manajemen barbershop **AntoniusBarber**.
-Project Akhir mata kuliah Pengembangan Aplikasi Mobile 2026.
+Aplikasi mobile Android untuk reservasi dan manajemen barbershop AntoniusBarber.
+Project Akhir mata kuliah Pengembangan Aplikasi Mobile.
 
 - **Nama** : Ridwan Hasri Setiawan
 - **NIM** : 20240140031
