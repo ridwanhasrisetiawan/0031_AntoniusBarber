@@ -6,7 +6,6 @@ Project Akhir mata kuliah Pengembangan Aplikasi Mobile 2026.
 - **Nama** : Ridwan Hasri Setiawan
 - **NIM** : 20240140031
 - **Kelas** : A
-- **Kampus** : Universitas Muhammadiyah Yogyakarta
 
 ---
 
