@@ -14,6 +14,7 @@ import kotlinx.coroutines.launch
 
 data class BookingUiState(
     val items: List<Booking> = emptyList(),
+    val selected: Booking? = null,
     val query: String = "",
     val statusFilter: String? = null,
     val isLoading: Boolean = false,
@@ -41,6 +42,48 @@ class BookingViewModel : ViewModel() {
             _state.value = when (result) {
                 is ApiResult.Success -> _state.value.copy(items = result.data, isLoading = false)
                 is ApiResult.Error -> _state.value.copy(isLoading = false, message = result.message)
+            }
+        }
+    }
+
+    fun loadDetail(id: String) {
+        _state.value = _state.value.copy(isLoading = true, selected = null)
+
+        viewModelScope.launch {
+            when (val result = repository.getById(id)) {
+                is ApiResult.Success -> {
+                    _state.value = _state.value.copy(selected = result.data, isLoading = false)
+                }
+
+                is ApiResult.Error -> {
+                    _state.value = _state.value.copy(isLoading = false, message = result.message)
+                }
+            }
+        }
+    }
+
+    /** Customer mengubah jadwal dan catatan selama status masih menunggu. */
+    fun updateSchedule(
+        bookingId: String,
+        date: String,
+        time: String,
+        notes: String,
+    ) {
+        _state.value = _state.value.copy(isSaving = true)
+
+        viewModelScope.launch {
+            val result = repository.update(
+                bookingId,
+                BookingUpdateRequest(bookingDate = date, bookingTime = time, notes = notes),
+            )
+
+            _state.value = when (result) {
+                is ApiResult.Success -> _state.value.copy(isSaving = false, saved = true)
+                is ApiResult.Error -> _state.value.copy(isSaving = false, message = result.message)
+            }
+
+            if (result is ApiResult.Success) {
+                load()
             }
         }
     }
