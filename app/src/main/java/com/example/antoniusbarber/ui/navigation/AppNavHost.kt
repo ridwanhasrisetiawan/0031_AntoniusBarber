@@ -24,6 +24,7 @@ import com.example.antoniusbarber.ui.view.auth.LoginScreen
 import com.example.antoniusbarber.ui.view.auth.RegisterScreen
 import com.example.antoniusbarber.ui.view.customer.BarberDetailScreen
 import com.example.antoniusbarber.ui.view.customer.BarberListScreen
+import com.example.antoniusbarber.ui.view.customer.BookingEditScreen
 import com.example.antoniusbarber.ui.view.customer.BookingFormScreen
 import com.example.antoniusbarber.ui.view.customer.BookingHistoryScreen
 import com.example.antoniusbarber.ui.view.customer.CustomerHomeScreen
@@ -163,12 +164,27 @@ fun AntoniusBarberApp(authViewModel: AuthViewModel = viewModel()) {
             arguments = listOf(
                 navArgument("bookingId") { type = NavType.StringType },
                 navArgument("barberId") { type = NavType.StringType },
+                navArgument("reviewId") {
+                    type = NavType.StringType
+                    defaultValue = ""
+                },
             ),
         ) { entry ->
             ReviewFormScreen(
                 navController = navController,
                 bookingId = entry.arguments?.getString("bookingId").orEmpty(),
                 barberId = entry.arguments?.getString("barberId").orEmpty(),
+                reviewId = entry.arguments?.getString("reviewId").orEmpty(),
+            )
+        }
+
+        composable(
+            route = Routes.BOOKING_EDIT,
+            arguments = listOf(navArgument("bookingId") { type = NavType.StringType }),
+        ) { entry ->
+            BookingEditScreen(
+                navController = navController,
+                bookingId = entry.arguments?.getString("bookingId").orEmpty(),
             )
         }
 
