@@ -32,18 +32,41 @@ import com.example.antoniusbarber.ui.components.DetailScaffold
 import com.example.antoniusbarber.ui.components.ErrorText
 import com.example.antoniusbarber.viewmodel.ReviewViewModel
 
+/**
+ * Form ulasan.
+ * Jika [reviewId] kosong, membuat ulasan baru; jika berisi, mengubah ulasan milik Customer.
+ */
 @Composable
 fun ReviewFormScreen(
     navController: NavHostController,
     bookingId: String,
     barberId: String,
+    reviewId: String = "",
     viewModel: ReviewViewModel = viewModel(),
 ) {
     val state by viewModel.state.collectAsState()
+    val isEdit = reviewId.isNotBlank()
 
     var rating by remember { mutableIntStateOf(5) }
     var comment by remember { mutableStateOf("") }
     var formError by remember { mutableStateOf<String?>(null) }
+    var prefilled by remember { mutableStateOf(false) }
+
+    LaunchedEffect(Unit) {
+        if (isEdit) {
+            viewModel.load()
+        }
+    }
+
+    val existing = state.items.firstOrNull { it.id == reviewId }
+
+    LaunchedEffect(existing) {
+        if (existing != null && !prefilled) {
+            rating = existing.rating
+            comment = existing.comment
+            prefilled = true
+        }
+    }
 
     LaunchedEffect(state.saved) {
         if (state.saved) {
@@ -53,7 +76,7 @@ fun ReviewFormScreen(
     }
 
     DetailScaffold(
-        title = "Beri Ulasan",
+        title = if (isEdit) "Ubah Ulasan" else "Beri Ulasan",
         onBack = { navController.popBackStack() },
     ) { padding ->
         Column(
@@ -105,22 +128,26 @@ fun ReviewFormScreen(
 
                     if (formError == null) {
                         viewModel.save(
-                            null,
-                            ReviewRequest(bookingId = bookingId, rating = rating, comment = comment),
+                            existing,
+                            ReviewRequest(
+                                bookingId = bookingId,
+                                rating = rating,
+                                comment = comment,
+                            ),
                         )
                     }
                 },
-                enabled = !state.isSaving,
+                enabled = !state.isSaving && (!isEdit || existing != null),
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Text(if (state.isSaving) "Mengirim..." else "Kirim Ulasan")
+                Text(
+                    when {
+                        state.isSaving -> "Menyimpan..."
+                        isEdit -> "Simpan Perubahan"
+                        else -> "Kirim Ulasan"
+                    }
+                )
             }
-
-            Text(
-                text = "Barber ID: $barberId",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
         }
     }
 }
