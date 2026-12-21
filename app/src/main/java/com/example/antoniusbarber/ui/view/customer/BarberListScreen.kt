@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
+import com.example.antoniusbarber.ui.components.BarberPhoto
 import com.example.antoniusbarber.ui.components.CustomerScaffold
 import com.example.antoniusbarber.ui.components.EmptyBox
 import com.example.antoniusbarber.ui.components.ErrorText
@@ -88,6 +89,8 @@ private fun BarberContent(
                             .clickable { onSelect(barber.id) },
                     ) {
                         Column(modifier = Modifier.padding(16.dp)) {
+                            BarberPhoto(photoName = barber.photo, size = 48.dp)
+
                             Text(barber.name, style = MaterialTheme.typography.titleMedium)
 
                             Text(

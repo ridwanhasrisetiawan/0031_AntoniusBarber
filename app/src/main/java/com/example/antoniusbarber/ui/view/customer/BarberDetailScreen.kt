@@ -20,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
+import com.example.antoniusbarber.ui.components.BarberPhoto
 import com.example.antoniusbarber.ui.components.DetailScaffold
 import com.example.antoniusbarber.ui.components.ErrorText
 import com.example.antoniusbarber.ui.components.LoadingBox
@@ -59,6 +60,8 @@ fun BarberDetailScreen(
                     .padding(20.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
+                BarberPhoto(photoName = barber.photo, size = 96.dp)
+
                 Text(barber.name, style = MaterialTheme.typography.headlineSmall)
                 Text(
                     text = barber.specialty,
