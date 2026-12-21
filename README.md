@@ -30,9 +30,9 @@ Project Akhir mata kuliah Pengembangan Aplikasi Mobile.
 | 1 | Authentication | Selesai | Register, login, access token JWT, refresh token otomatis, logout |
 | 2 | Authorization | Selesai | Role Admin dan Customer, tampilan dan hak akses terpisah |
 | 3 | Kelola Layanan | Selesai | CRUDS layanan oleh Admin, pencarian, daftar untuk Customer |
-| 4 | Kelola Barber | Selesai | CRUDS barber, detail barber dengan ulasan dan rata-rata rating |
-| 5 | Booking | Sebagian | Buat booking, riwayat, batalkan, ubah status oleh Admin. Ubah jadwal oleh Customer belum tersedia |
-| 6 | Ulasan | Sebagian | Buat ulasan untuk booking selesai, hapus. Ubah ulasan belum tersedia |
+| 4 | Kelola Barber | Selesai | CRUDS barber, foto barber dari galeri, detail barber dengan ulasan dan rata-rata rating |
+| 5 | Booking | Selesai | Buat booking, riwayat, ubah jadwal dan catatan oleh Customer, batalkan, ubah status oleh Admin |
+| 6 | Ulasan | Selesai | Buat ulasan untuk booking selesai, ubah ulasan milik Customer, hapus |
 | 7 | Kelola Pelanggan | Selesai | CRUDS akun pelanggan oleh Admin, pencarian |
 | 8 | Penyimpanan File Lokal | Selesai | `PhotoStorage` menyimpan, membaca, dan menghapus foto di penyimpanan internal |
 | 9 | Navigasi dan Validasi | Selesai | Satu NavHost, route terdefinisi, validasi form, indikator loading dan pesan kesalahan |
@@ -101,8 +101,15 @@ Project Akhir mata kuliah Pengembangan Aplikasi Mobile.
 | `feat: penyimpanan sesi dengan DataStore` | `SessionManager` |
 | `feat: repository autentikasi, layanan, dan booking` | `AuthRepository`, `ServiceRepository`, `BookingRepository` |
 | `chore: lengkapi ikon launcher dan test bawaan` | Resource ikon dan test |
+| `feat: tambah halaman ubah jadwal booking` | `BookingEditScreen`, `BookingViewModel` |
+| `feat: tombol ubah jadwal dan ubah ulasan di riwayat booking` | `BookingHistoryScreen`, `Routes` |
+| `feat: dukung mode ubah pada form ulasan` | `ReviewFormScreen` |
+| `feat: daftarkan route ubah jadwal dan parameter ulasan` | `AppNavHost` |
+| `feat: komponen tampilan foto barber` | `BarberPhoto` |
+| `feat: pilih foto barber dari galeri pada kelola barber` | `ManageBarberScreen` |
+| `feat: tampilkan foto barber di daftar dan detail` | `BarberListScreen`, `BarberDetailScreen` |
 
-**Total commit sampai 19 Desember 2026: 36 commit** (commit pembaruan README ini tidak dihitung).
+**Total commit sampai 19 Desember 2026: 45 commit** (commit pembaruan README ini tidak dihitung).
 
 ---
 
@@ -121,12 +128,12 @@ app/src/main/java/com/example/antoniusbarber/
 │   ├── remote/                   # ApiService, ApiClient, TokenHolder, TokenAuthenticator
 │   └── repository/               # Auth, Service, Barber, Booking, Review, Account
 ├── ui/
-│   ├── components/               # AppComponents, DropdownPicker, Scaffolds, DateTimeFields
+│   ├── components/               # AppComponents, DropdownPicker, Scaffolds, DateTimeFields, BarberPhoto
 │   ├── navigation/               # Routes, AppNavHost
 │   ├── theme/                    # Color, Theme, Type
 │   └── view/
 │       ├── auth/                 # LoginScreen, RegisterScreen
-│       ├── customer/             # Beranda, layanan, barber, booking, ulasan
+│       ├── customer/             # Beranda, layanan, barber, booking, ubah jadwal, ulasan
 │       ├── profile/              # ProfileScreen
 │       └── admin/                # Dashboard dan kelola data
 ├── util/Formatter.kt             # Format rupiah, tanggal, jam
@@ -144,9 +151,7 @@ app/src/main/java/com/example/antoniusbarber/
 
 ---
 
-## Rencana Berikutnya
+## Sisa Pekerjaan
 
-- Menambahkan fitur ubah jadwal booking oleh Customer.
-- Menambahkan fitur ubah ulasan oleh Customer.
-- Pemilihan foto barber dari galeri pada halaman Admin.
-- Pengujian alur lengkap dan persiapan presentasi.
+- Pengujian alur lengkap.
+- Persiapan presentasi.
