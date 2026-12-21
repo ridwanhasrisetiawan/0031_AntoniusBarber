@@ -14,7 +14,8 @@ object Routes {
 
     const val BARBER_DETAIL = "customer/barbers/{barberId}"
     const val BOOKING_FORM = "customer/booking-form?barberId={barberId}&serviceId={serviceId}"
-    const val REVIEW_FORM = "customer/review-form/{bookingId}/{barberId}"
+    const val BOOKING_EDIT = "customer/booking-edit/{bookingId}"
+    const val REVIEW_FORM = "customer/review-form/{bookingId}/{barberId}?reviewId={reviewId}"
 
     const val ADMIN_HOME = "admin/home"
     const val ADMIN_SERVICES = "admin/services"
@@ -28,6 +29,9 @@ object Routes {
     fun bookingForm(barberId: String = "", serviceId: String = ""): String =
         "customer/booking-form?barberId=$barberId&serviceId=$serviceId"
 
-    fun reviewForm(bookingId: String, barberId: String): String =
-        "customer/review-form/$bookingId/$barberId"
+    fun bookingEdit(bookingId: String): String =
+        "customer/booking-edit/$bookingId"
+
+    fun reviewForm(bookingId: String, barberId: String, reviewId: String = ""): String =
+        "customer/review-form/$bookingId/$barberId?reviewId=$reviewId"
 }
